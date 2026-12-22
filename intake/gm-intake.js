@@ -11,6 +11,13 @@
     ln.href = 'https://groovemarkhq.com/intake/gm-form.css?v=' + CSS_V;
     (document.head || document.documentElement).appendChild(ln);
   }
+  // Towns you serve: type-ahead town picker (TOWN, ST chips). Lives in gm-towns.js.
+  if (!document.getElementById('gm-towns-js')) {
+    var tj = document.createElement('script');
+    tj.id = 'gm-towns-js'; tj.async = true;
+    tj.src = 'https://groovemarkhq.com/intake/gm-towns.js?v=1';
+    (document.head || document.documentElement).appendChild(tj);
+  }
   var Q = function(q){ return '.form-field-wrapper:has([data-q="' + q + '"])'; };
   var SEC = [
     {t:'What we’re setting up', s:[Q('intake_services_wanted')]},
